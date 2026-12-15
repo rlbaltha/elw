@@ -1,4 +1,5 @@
 security:
+
   # Easy way to control access for large sections of your site
   # Note: Only the *first* access control that matches will be used
 #  access_control:
@@ -19,6 +20,7 @@ security:
 #    - { path: ^/rating, roles: ROLE_USER, requires_channel: https }
 #    - { path: ^/stage, roles: ROLE_INSTRUCTOR, requires_channel: https }
 #    - { path: ^/term, roles: ROLE_ADMIN, requires_channel: https }
+
 
   # Easy way to control access for large sections of your site
   # Note: Only the *first* access control that matches will be used
