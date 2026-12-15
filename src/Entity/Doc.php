@@ -21,20 +21,12 @@ class Doc
     #[ORM\Column(type: 'text', nullable: true)]
     private $body;
 
-    /**
-     * @var \DateTime $created
-     *
-     * @Gedmo\Timestampable(on="create")
-     */
     #[ORM\Column(type: 'datetime')]
+    #[Gedmo\Timestampable(on: 'create')]
     private $created;
 
-    /**
-     * @var \DateTime $updated
-     *
-     * @Gedmo\Timestampable(on="update")
-     */
     #[ORM\Column(type: 'datetime')]
+    #[Gedmo\Timestampable(on: 'update')]
     private $updated;
 
     #[ORM\ManyToOne(targetEntity: \App\Entity\User::class, inversedBy: 'docs')]
