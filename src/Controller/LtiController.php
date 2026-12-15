@@ -32,6 +32,9 @@ use App\Repository\ClasslistRepository;
 use App\Repository\DocRepository;
 use App\Repository\LtiAgsRepository;
 use App\Repository\TermRepository;
+use Nyholm\Psr7\Factory\Psr17Factory;
+use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
+
 
 class LtiController extends AbstractController
 {
@@ -60,11 +63,16 @@ class LtiController extends AbstractController
 
 
     #[Route(path: '/lti_launch', name: 'lti_launch')]
-    public function lti_launch(CourseRepository $courseRepository, ServerRequestInterface $serverRequest,
+    public function lti_launch(CourseRepository $courseRepository,
                                RegistrationRepositoryInterface $repository, NonceRepositoryInterface $nonceRepository,
                                UserAuthenticatorInterface $userAuthenticator, LtiAuthenticator $ltiAuthenticator,
                                Session $session, Request $request, ClasslistRepository $classlistRepository, TermRepository $termRepository): \Symfony\Component\HttpFoundation\RedirectResponse
     {
+        $psr17Factory = new Psr17Factory();
+        $psrHttpFactory = new PsrHttpFactory($psr17Factory, $psr17Factory, $psr17Factory, $psr17Factory);
+        $serverRequest = $psrHttpFactory->createRequest($request);
+
+
         // Create the lti token validator
         $validator = new ToolLaunchValidator($repository, $nonceRepository);
 
@@ -135,7 +143,7 @@ class LtiController extends AbstractController
         $ltiAuthenticator->authenticate($request);
         $userAuthenticator->authenticateUser($user, $ltiAuthenticator, $request);
 
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         $lastlogin = $user->getLastlogin();
         $user->setPreviouslogin($lastlogin);
         $user->setLastlogin($now);
@@ -320,7 +328,7 @@ class LtiController extends AbstractController
             $local_ags = $ltiAgsRepository->findOneByAgsid($agsid);
             $uri = $local_ags->getLtiId() . '/scores';
             $scoreMaximum = $local_ags->getMax();
-            $timestamp = date(\DateTime::ISO8601);
+            $timestamp = date(\DateTimeImmutable::ISO8601);
             if (is_null($data['comment'])) {
                 $datacomment = '';
             }

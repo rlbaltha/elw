@@ -21,20 +21,12 @@ class Doc
     #[ORM\Column(type: 'text', nullable: true)]
     private $body;
 
-    /**
-     * @var \DateTime $created
-     *
-     * @Gedmo\Timestampable(on="create")
-     */
-    #[ORM\Column(type: 'datetime')]
+    #[ORM\Column(type: 'datetime_immutable')]
+    #[Gedmo\Timestampable(on: 'create')]
     private $created;
 
-    /**
-     * @var \DateTime $updated
-     *
-     * @Gedmo\Timestampable(on="update")
-     */
-    #[ORM\Column(type: 'datetime')]
+     #[ORM\Column(type: 'datetime_immutable')]
+    #[Gedmo\Timestampable(on: 'update')]
     private $updated;
 
     #[ORM\ManyToOne(targetEntity: \App\Entity\User::class, inversedBy: 'docs')]
@@ -77,7 +69,7 @@ class Doc
     private $ratings;
 
 
-    #[ORM\Column(type: 'datetime', nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private $releasedate;
 
 

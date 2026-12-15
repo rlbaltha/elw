@@ -32,3 +32,14 @@ services:
     App\Service\LtiModifiedBuilder:
         decorates: 'OAT\Library\Lti1p3Core\Security\Jwt\Builder\BuilderInterface'
         arguments: ['@App\Service\LtiModifiedBuilder.inner']
+
+
+    Nyholm\Psr7\Factory\Psr17Factory: ~
+    Psr\Http\Message\ServerRequestFactoryInterface: '@Nyholm\Psr7\Factory\Psr17Factory'
+    Psr\Http\Message\StreamFactoryInterface: '@Nyholm\Psr7\Factory\Psr17Factory'
+    Psr\Http\Message\UploadedFileFactoryInterface: '@Nyholm\Psr7\Factory\Psr17Factory'
+    Psr\Http\Message\ResponseFactoryInterface: '@Nyholm\Psr7\Factory\Psr17Factory'
+
+    Symfony\Bridge\PsrHttpMessage\HttpMessageFactoryInterface:
+        class: Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory
+

@@ -109,7 +109,7 @@ class DocController extends AbstractController
         $user = $userRepository->findOneByUsername($username);
         $entityManager = $this->doctrine->getManager();
         $docs = $docRepository->findHiddenDocs($course, $user);
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         foreach ($docs as $doc) {
             $doc->setAccess('Private');
             $doc->setReleasedate($now);
@@ -231,7 +231,7 @@ class DocController extends AbstractController
     {
         $allowed = ['Instructor', 'Student'];
         $permissions->restrictAccessTo($courseid, $allowed);
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         $doc = new Doc();
         $username = $this->getUser()->getUsername();
         $user = $userRepository->findOneByUsername($username);
@@ -441,7 +441,7 @@ class DocController extends AbstractController
         $form = $this->createForm(DocType::class, $doc, ['attr' => ['id' => 'doc-form'], 'options' => $options]);
         $form->handleRequest($request);
         $markupsets = $doc->getProject()->getMarkupsets();
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         if ($type == 'review') {
             $page_title = "Edit Review: " . $doc->getTitle();
         }

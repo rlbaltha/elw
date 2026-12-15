@@ -23,13 +23,8 @@ class Notification
     #[ORM\Column(type: 'integer', nullable: true)]
     private $reviewid;
 
-
-    /**
-     * @var \DateTime $created
-     *
-     * @Gedmo\Timestampable(on="create")
-     */
-    #[ORM\Column(type: 'datetime')]
+    #[ORM\Column(type: 'datetime_immutable')]
+    #[Gedmo\Timestampable(on: 'create')]
     private $created;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'notifications')]
