@@ -135,7 +135,7 @@ class LtiController extends AbstractController
         $ltiAuthenticator->authenticate($request);
         $userAuthenticator->authenticateUser($user, $ltiAuthenticator, $request);
 
-        $now = new \DateTime('now');
+        $now = new \DateTimeImmutable('now');
         $lastlogin = $user->getLastlogin();
         $user->setPreviouslogin($lastlogin);
         $user->setLastlogin($now);
@@ -320,7 +320,7 @@ class LtiController extends AbstractController
             $local_ags = $ltiAgsRepository->findOneByAgsid($agsid);
             $uri = $local_ags->getLtiId() . '/scores';
             $scoreMaximum = $local_ags->getMax();
-            $timestamp = date(\DateTime::ISO8601);
+            $timestamp = date(\DateTimeImmutable::ISO8601);
             if (is_null($data['comment'])) {
                 $datacomment = '';
             }

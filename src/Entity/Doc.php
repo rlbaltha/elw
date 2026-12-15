@@ -21,11 +21,11 @@ class Doc
     #[ORM\Column(type: 'text', nullable: true)]
     private $body;
 
-    #[ORM\Column(type: 'datetime')]
+    #[ORM\Column(type: 'datetime_immutable')]
     #[Gedmo\Timestampable(on: 'create')]
     private $created;
 
-    #[ORM\Column(type: 'datetime')]
+    #[ORM\Column(type: 'datetime_immutable')]
     #[Gedmo\Timestampable(on: 'update')]
     private $updated;
 
@@ -69,7 +69,7 @@ class Doc
     private $ratings;
 
 
-    #[ORM\Column(type: 'datetime', nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private $releasedate;
 
 
