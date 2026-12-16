@@ -32,7 +32,7 @@ class UserController extends AbstractController
         $this->doctrine = $doctrine;
         $this->passwordHasher = $passwordHasher;
     }
-    
+
     #[Route(path: '/admin/', name: 'user_index', methods: ['GET'])]
     public function index(PaginatorInterface $paginator, UserRepository $userRepository): Response
     {
@@ -54,7 +54,7 @@ class UserController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $user = new User();
         $form = $this->createFindForm($user);
-        $postData = $request->request->get('form');
+        $postData = $request->request->all('form');
         $name = $postData['lastname'];
 
         $users = $userRepository->findByLastname($name);

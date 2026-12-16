@@ -39,7 +39,7 @@ class CourseController extends AbstractController
         $this->doctrine = $doctrine;
         $this->requestStack = $requestStack;
     }
-    
+
     #[Route(path: '/admin', name: 'course_admin', methods: ['GET'])]
     public function admin(CourseRepository $courseRepository): Response
     {
@@ -81,7 +81,7 @@ class CourseController extends AbstractController
         $course = new Course();
         $form = $this->createAdminFindForm($course);
         $header = 'My Courses';
-        $postData = $request->request->get('form');
+        $postData = $request->request->all('form');
         $name = $postData['name'];
 
 
@@ -123,7 +123,8 @@ class CourseController extends AbstractController
         $course = new Course();
         $form = $this->createFindForm($course);
         $header = 'My Courses';
-        $postData = $request->request->get('form');
+        $postData = $request->request->all('form');
+
         $name = $postData['name'];
 
 
@@ -247,7 +248,7 @@ class CourseController extends AbstractController
         $options = ['user' => $user];
         $form = $this->createForm(CourseType::class, $course, ['options' => $options]);
         $form->handleRequest($request);
-        $message = 'Your course has been updated. <br/>  Be sure that you have at least one Project for your course.  
+        $message = 'Your course has been updated. <br/>  Be sure that you have at least one Project for your course.
             <a aria-label="Add project to {{ course.name }}" class="btn btn-primary btn-sm"
                    href="/project/'.$courseid.'/new">Add
                     Project</a>';
