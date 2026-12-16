@@ -126,7 +126,7 @@ class RatingsetController extends AbstractController
             return $this->redirectToRoute('doc_show', ['id' => $doc->getId(), 'courseid' => $course->getId(), 'target' => $doc->getId()]);
         }
 
-        return $this->renderForm('ratingset/edit.html.twig', [
+        return $this->render('ratingset/edit.html.twig', [
             'doc' => $doc,
             'markupsets' => $markupsets,
             'ratingset' => $ratingset,
